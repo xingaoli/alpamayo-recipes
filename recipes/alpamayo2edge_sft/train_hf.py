@@ -12,6 +12,7 @@ from hydra.utils import instantiate
 from omegaconf import DictConfig, OmegaConf
 from transformers import set_seed
 
+from alpamayo.common.process_title import configure_process_title
 from alpamayo2edge_sft.run_utils import (
     peak_cuda_memory_metrics,
     reset_peak_cuda_memory,
@@ -36,6 +37,7 @@ def training_arguments(config: DictConfig) -> TrainingArguments:
 @hydra.main(version_base=None, config_path=None, config_name="config")
 def train(config: DictConfig) -> None:
     """Instantiate the release model, data pipeline, and trainer."""
+    configure_process_title()
     set_seed(config.seed)
     training_args = training_arguments(config)
     model = instantiate(config.model, _convert_="partial")
