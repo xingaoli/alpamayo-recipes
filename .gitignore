@@ -32,6 +32,8 @@ output_stage*
 /recipes/alpamayo2edge_sft/.cache/
 /recipes/alpamayo2edge_sft/checkpoint-*/
 /recipes/alpamayo2edge_sft/checkpoints/
+/recipes/alpamayo2edge_sft/ckpts/
+/recipes/alpamayo2edge_sft/data
 /recipes/alpamayo2edge_sft/**/*.safetensors
 /recipes/alpamayo2edge_sft/**/*.pt
 /recipes/alpamayo2edge_sft/**/*.pth
